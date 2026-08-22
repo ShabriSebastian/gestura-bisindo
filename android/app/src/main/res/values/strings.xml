@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gestura</string>
+    <string name="empty"></string>
+    <string name="mode_idle">MODE: IDLE</string>
+    <string name="mode_format">MODE: %1$s</string>
+    <string name="confidence_format">Confidence: %1$.2f</string>
+    <string name="text_format">TEXT: %1$s</string>
+    <string name="btn_clear">Clear</string>
+    <string name="camera_permission_required">Camera permission required</string>
+</resources>
