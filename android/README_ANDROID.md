@@ -73,3 +73,97 @@ Then download MediaPipe's hand landmarker model and place it at
 All inference parameters (motion threshold, vote window, confidences,
 cooldown) live in `assets/gestura/feature_config.json` — regenerate with
 `python export.py` and re-copy; no Kotlin changes needed.
+
+## 8. Two-tablet setup (Phase 6)
+
+Gestura ships one APK that runs on both tablets; the role is chosen at launch.
+
+```
+   ┌──────────────────────────┐                    ┌──────────────────────────┐
+   │  TABLET A — PELANGGAN    │                    │  TABLET B — PETUGAS CS   │
+   │                          │                    │                          │
+   │  CameraX + MediaPipe     │   ws://…:8765      │  no camera, no models    │
+   │  MLP + TCN inference     │ ◄────────────────► │  display + reply box     │
+   │  WebSocket SERVER        │   letter,          │  WebSocket CLIENT        │
+   │  no audio (Deaf user)    │   utterance,       │  Android TTS (offline)   │
+   │                          │   response,        │                          │
+   │  WiFi hotspot ───────────┼───ping/pong───────►│  joined to that hotspot  │
+   └──────────────────────────┘                    └──────────────────────────┘
+```
+
+### 8.1 Network
+
+Tablet A hosts the session, so it must own the network:
+
+1. On **Tablet A**: Settings → Network & internet → Hotspot & tethering →
+   **WiFi hotspot** → on. Note the network name and password.
+2. On **Tablet B**: join that hotspot. Nothing else needs configuring.
+
+A shared venue or office WiFi *usually* works too, but many guest networks
+enable **AP client isolation**, which silently blocks tablet-to-tablet traffic
+even though both devices show a valid IP. The hotspot setup avoids that entirely
+and is the recommended configuration for a demo or a live counter.
+
+### 8.2 Launch order
+
+**Tablet A first** — the server has to be listening before anyone can connect.
+
+1. **Tablet A**: open Gestura → **PELANGGAN**. It resolves its hotspot IP
+   (typically `192.168.43.1`), starts the server on port 8765, and displays a QR
+   code of the `ws://192.168.43.1:8765` URL with the URL printed underneath.
+2. **Tablet B**: open Gestura → **PETUGAS CS** → **PINDAI QR** → point at
+   Tablet A's screen.
+3. Both status lines turn green (`CS TERHUBUNG 🟢` / `PELANGGAN TERHUBUNG 🟢`)
+   and each tablet advances to its main screen automatically.
+
+If the QR will not scan — glare, a cracked screen, a denied camera permission —
+type the IP shown under the QR into the **manual entry** field on Tablet B and
+press HUBUNGKAN. A bare IP is accepted; the `ws://` scheme and port are filled in.
+
+### 8.3 Using it
+
+- The customer signs. Each confirmed letter appears on both tablets at once.
+- After **3 seconds** with no new letter, the buffer is sent as a complete
+  utterance: Tablet B shows it under KALIMAT LENGKAP and **speaks it in
+  Indonesian**, and Tablet A's buffer clears for the next phrase.
+- The officer types a reply and presses KIRIM. It appears in large yellow text on
+  Tablet A and clears itself after 30 seconds.
+- `⌫` and `Hapus` on Tablet A fix a misrecognized letter before it is sent.
+
+### 8.4 Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Tidak terhubung ke WiFi" on Tablet A | No non-loopback IPv4 | Turn the hotspot on *before* choosing PELANGGAN |
+| QR shows a `10.x.x.x` address | Cellular interface picked | Disable mobile data; the app prefers `wlan`/`ap` interfaces but cannot if no WiFi is up |
+| "Port 8765 sedang dipakai" | Previous instance still bound | Force-stop Gestura on Tablet A, then COBA LAGI (a fresh server is created — `start()` is one-shot) |
+| Scan succeeds, connection times out | AP client isolation, or the tablets are on different networks | Use Tablet A's own hotspot |
+| Connection drops mid-sentence | WiFi blip | The buffer is preserved on Tablet A and sending pauses; press HUBUNGKAN ULANG on Tablet B and it catches up |
+| Tablet A shows "Model belum di-install" | `assets/gestura/` is empty | Run `python export.py --model all` then `python scripts/copy_assets.py` (sections 2–3) |
+
+Pairing and the CS screen work even when the models are missing, so the network
+layer can be exercised before the TFLite export step has been run.
+
+### 8.5 Protocol
+
+JSON over WebSocket, port 8765 (`GesturaProtocol.PORT`). No IP or port is
+hardcoded anywhere — the IP comes from `NetworkUtils`.
+
+| Direction | `type` | Fields |
+|---|---|---|
+| A → B | `letter` | `letter`, `textBuffer` |
+| A → B | `utterance` | `text`, `textBuffer` |
+| B → A | `response` | `text` |
+| A → B | `ping` | — |
+| B → A | `pong` | — |
+
+`textBuffer` is **authoritative**: Tablet B renders it directly and never appends
+`letter` itself. This matters because the engine appends a space after 2 s of no
+hands without confirming a letter, so the buffer can change on its own.
+`letter` is a label (`"A"`), a space (`" "`) when that idle space was added, or
+`""` for a pure state sync such as the snapshot sent on connect.
+
+Application-level ping/pong runs every 5 s to verify the message path, but actual
+disconnect detection comes from Java-WebSocket's `connectionLostTimeout` (15 s),
+which fires `onClose` even when a peer vanishes without closing the TCP
+connection.

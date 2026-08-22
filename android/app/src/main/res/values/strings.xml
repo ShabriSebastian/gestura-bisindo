@@ -2,10 +2,58 @@
 <resources>
     <string name="app_name">Gestura</string>
     <string name="empty"></string>
+
+    <!-- Customer screen overlay -->
     <string name="mode_idle">MODE: IDLE</string>
     <string name="mode_format">MODE: %1$s</string>
-    <string name="confidence_format">Confidence: %1$.2f</string>
-    <string name="text_format">TEXT: %1$s</string>
-    <string name="btn_clear">Clear</string>
-    <string name="camera_permission_required">Camera permission required</string>
+    <string name="confidence_format">Akurasi: %1$.2f</string>
+    <string name="text_format">MENGETIK: %1$s</string>
+    <string name="response_format">BALASAN: %1$s</string>
+    <string name="camera_permission_required">Izin kamera diperlukan</string>
+
+    <!-- Mode select -->
+    <string name="mode_select_title">Pilih Peran</string>
+    <string name="mode_select_subtitle">Perangkat ini akan digunakan sebagai:</string>
+    <string name="mode_customer">PELANGGAN</string>
+    <string name="mode_cs">PETUGAS CS</string>
+
+    <!-- Pairing -->
+    <string name="pairing_customer_title">Pindai kode ini dari tablet CS</string>
+    <string name="pairing_cs_title">Hubungkan ke tablet pelanggan</string>
+    <string name="pairing_waiting">Menunggu tablet CS…</string>
+    <string name="pairing_connecting">Menghubungkan…</string>
+    <string name="pairing_scan">PINDAI QR</string>
+    <string name="pairing_scan_prompt">Arahkan ke kode QR di tablet pelanggan</string>
+    <string name="pairing_manual_label">Atau masukkan alamat IP secara manual:</string>
+    <string name="pairing_manual_hint">192.168.43.1</string>
+    <string name="pairing_connect">HUBUNGKAN</string>
+    <string name="pairing_error_no_wifi">Tidak terhubung ke WiFi. Aktifkan hotspot lalu coba lagi.</string>
+    <string name="pairing_error_port_busy">Port %1$d sedang dipakai. Tutup aplikasi lain lalu coba lagi.</string>
+    <string name="pairing_error_bad_qr">Kode QR tidak valid</string>
+    <string name="pairing_error_connect">Gagal terhubung: %1$s</string>
+    <string name="pairing_retry">COBA LAGI</string>
+
+    <!-- Connection status -->
+    <string name="status_cs_connected">CS TERHUBUNG 🟢</string>
+    <string name="status_cs_waiting">MENUNGGU CS… 🔴</string>
+    <string name="status_customer_connected">PELANGGAN TERHUBUNG 🟢</string>
+    <string name="status_customer_waiting">Menunggu koneksi… 🔴</string>
+
+    <!-- CS screen -->
+    <string name="cs_label_typing">PELANGGAN MENGETIK:</string>
+    <string name="cs_label_utterance">KALIMAT LENGKAP:</string>
+    <string name="cs_label_response">BALASAN ANDA:</string>
+    <string name="cs_response_hint">Ketik balasan di sini…</string>
+    <string name="cs_send">KIRIM</string>
+    <string name="cs_speak_toggle">Bacakan suara</string>
+
+    <!-- Buttons -->
+    <string name="btn_clear">Hapus</string>
+    <string name="btn_backspace">⌫</string>
+    <string name="btn_reconnect">HUBUNGKAN ULANG</string>
+    <string name="btn_disconnect">PUTUSKAN</string>
+
+    <!-- Failure states -->
+    <string name="assets_missing">Model belum di-install.\n\nJalankan:\npython export.py --model all\npython scripts/copy_assets.py</string>
+    <string name="customer_not_ready">Tablet pelanggan belum siap (model belum di-install)</string>
 </resources>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="32dp">
+
+        <TextView
+            android:id="@+id/tvPairingTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:text="@string/pairing_customer_title" />
+
+        <!-- Customer branch: QR + IP fallback -->
+        <LinearLayout
+            android:id="@+id/groupCustomer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivQrCode"
+                android:layout_width="300dp"
+                android:layout_height="300dp"
+                android:layout_marginTop="32dp"
+                android:background="@android:color/white"
+                android:padding="12dp"
+                android:contentDescription="@string/pairing_customer_title" />
+
+            <TextView
+                android:id="@+id/tvWsUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="#B0B0B0"
+                android:textSize="20sp"
+                android:textIsSelectable="true"
+                android:text="@string/empty" />
+        </LinearLayout>
+
+        <!-- CS branch: scan + manual entry -->
+        <LinearLayout
+            android:id="@+id/groupCs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnScan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:minHeight="88dp"
+                android:text="@string/pairing_scan"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/pairing_manual_label"
+                android:textColor="#B0B0B0"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etManualIp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/pairing_manual_hint"
+                android:inputType="text"
+                android:imeOptions="actionGo"
+                android:textColor="@android:color/white"
+                android:textColorHint="#707070"
+                android:textSize="18sp"
+                android:autofillHints="" />
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/pairing_connect"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPairingStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:textColor="#FFD54F"
+            android:textSize="18sp"
+            android:text="@string/pairing_waiting" />
+
+        <Button
+            android:id="@+id/btnPairingRetry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/pairing_retry"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</ScrollView>
