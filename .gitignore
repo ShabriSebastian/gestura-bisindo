@@ -1,0 +1,43 @@
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- macOS ------------------------------------------------------------------
+.DS_Store
+
+# --- Gestura regenerable artifacts (see DEVELOPMENT.md) ---------------------
+# Collected/dummy landmark samples — regenerate with collector.py or
+# generate_dummy_data.py. Never commit dummy fixtures as if they were real data.
+data/raw/*
+!data/raw/.gitkeep
+
+# Trained models + TFLite exports — regenerate with train.py / export.py.
+# id_frequency_50k.txt is a keeper: the Indonesian dictionary nlp.py downloads once.
+models/*
+!models/.gitkeep
+!models/id_frequency_50k.txt
+
+# Training metrics — regenerate with train.py
+results/*
+!results/.gitkeep
+
+# Per-contributor sample counts — rebuilt by collector.py
+manifest.json
+
+# --- Android ----------------------------------------------------------------
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+.idea/
+*.iml
+
+# MediaPipe hand landmarker — 7.8 MB third-party blob, downloaded per README
+android/app/src/main/assets/hand_landmarker.task
+
+# Copied TFLite assets — regenerate with export.py + scripts/copy_assets.py
+android/app/src/main/assets/gestura/

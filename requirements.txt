@@ -1,0 +1,24 @@
+# BISINDO data collection pipeline — macOS arm64 (Apple Silicon)
+# Requires Python 3.11 or 3.12 (MediaPipe has no wheels for 3.13+)
+#   /opt/homebrew/bin/python3.12 -m venv .venv
+#   .venv/bin/pip install -r requirements.txt
+mediapipe==0.10.14
+opencv-python==4.10.0.84
+numpy==1.26.4
+pandas==2.2.2
+
+# ML training pipeline
+# Android/TFLite note: mlp + tcn export to TFLite builtins only;
+# lstm + gru require the flex delegate (tensorflow-lite-select-tf-ops) on-device.
+# tensorflow pinned to 2.16.2: last release compatible with both Python 3.12
+# (>=2.16 required) and mediapipe's numpy<2 constraint (<2.18 required)
+tensorflow==2.16.2
+scikit-learn==1.5.2
+joblib==1.4.2
+seaborn==0.13.2
+matplotlib==3.9.2
+jupyter==1.1.1
+
+# TTS + NLP layer
+gTTS==2.5.4
+pyspellchecker==0.9.0
